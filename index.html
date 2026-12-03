@@ -153,5 +153,81 @@ footer {
   <p>© 2026 MYT DATASUB</p>
 </footer>
 
+<section style="padding:30px 18px;text-align:center;background:#fff1f3">
+  <h2 style="color:#c90024">MYT DATASUB Account</h2>
+  <p>Create an account or login to continue</p>
+
+  <div style="max-width:400px;margin:20px auto;background:white;padding:20px;border-radius:12px">
+    <input id="authEmail" type="email" placeholder="Email address"
+      style="width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:6px">
+
+    <input id="authPassword" type="password" placeholder="Password"
+      style="width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:6px">
+
+    <button onclick="registerUser()"
+      style="width:100%;padding:13px;background:#c90024;color:white;border:0;border-radius:6px;margin:8px 0">
+      Create Account
+    </button>
+
+    <button onclick="loginUser()"
+      style="width:100%;padding:13px;background:#222;color:white;border:0;border-radius:6px">
+      Login
+    </button>
+
+    <button onclick="logoutUser()"
+      style="width:100%;padding:13px;background:#777;color:white;border:0;border-radius:6px;margin-top:8px">
+      Logout
+    </button>
+
+    <p id="authMessage" style="margin-top:15px"></p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://irjsgzzzkpabgvrytfeb.supabase.co.
+const SUPABASE_KEY = "sb_publishable_3aEDU-dhcaEAyYXlmBFZSQ_aPSg7w78
+‎
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function registerUser() {
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+
+  const { error } = await db.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  document.getElementById("authMessage").innerText =
+    error ? error.message : "Registration successful. Check your email to confirm your account.";
+}
+
+async function loginUser() {
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+
+  const { error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  document.getElementById("authMessage").innerText =
+    error ? error.message : "Login successful!";
+}
+
+async function logoutUser() {
+  const { error } = await db.auth.signOut();
+
+  document.getElementById("authMessage").innerText =
+    error ? error.message : "You have logged out.";
+}
+</script>
+
 </body>
 </html>
