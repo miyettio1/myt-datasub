@@ -196,36 +196,58 @@ const db = window.supabase.createClient(
 );
 
 async function registerUser() {
-  const email = document.getElementById("authEmail").value;
+  const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
 
-  const { error } = await db.auth.signUp({
-    email: email,
-    password: password
-  });
+  try {
+    if (!email || !password) {
+      message.innerText = "Enter your email and password.";
+      return;
+    }
 
-  document.getElementById("authMessage").innerText =
-    error ? error.message : "Registration successful. Check your email to confirm your account.";
+    const { error } = await db.auth.signUp({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    message.innerText = "Registration successful. Check your email.";
+  } catch (error) {
+    message.innerText = "Error: " + error.message;
+  }
 }
 
 async function loginUser() {
-  const email = document.getElementById("authEmail").value;
+  const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
 
-  const { error } = await db.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
-  document.getElementById("authMessage").innerText =
-    error ? error.message : "Login successful!";
+    if (error) throw error;
+
+    message.innerText = "Login successful!";
+  } catch (error) {
+    message.innerText = "Error: " + error.message;
+  }
 }
 
 async function logoutUser() {
-  const { error } = await db.auth.signOut();
+  const message = document.getElementById("authMessage");
 
-  document.getElementById("authMessage").innerText =
-    error ? error.message : "You have logged out.";
+  try {
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+    message.innerText = "You have logged out.";
+  } catch (error) {
+    message.innerText = "Error: " + error.message;
+  }
 }
 </script>
 
